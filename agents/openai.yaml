@@ -1,4 +1,4 @@
 interface:
   display_name: "Analyze User Interview"
   short_description: "Interview analysis for CRM and ops teams"
-  default_prompt: "Use $analyze-user-interview to turn this transcript into a structured Russian analysis with AS IS, TO BE, pain points, and role-specific insights."
+  default_prompt: "Use $analyze-user-interview to turn this transcript into a structured analysis with AS IS, TO BE, pain points, and role-specific insights, using the requested language or the language of the input."

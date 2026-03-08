@@ -1,15 +1,15 @@
 ---
 name: analyze-user-interview
-description: Analyze interview transcripts about CRM, customer processes, and operations, extracting AS IS, TO BE, pain points, priorities, constraints, and role-specific insights in Russian.
+description: Analyze interview transcripts about CRM, customer processes, and operations, extracting AS IS, TO BE, pain points, priorities, constraints, and role-specific insights.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   tags:
     - ux-research
     - business-analysis
     - crm
     - interview-analysis
-    - russian
+    - multilingual
 ---
 
 # Analyze User Interview Skill
@@ -46,6 +46,7 @@ If metadata is not provided, infer it from the transcript itself and explicitly 
 - **Function lens** - sales / service / marketing / operations / manager / product / IT / analytics / other.
 - **Special focus** - what to pay extra attention to.
 - **Output mode** - full protocol / compressed summary / interview card.
+- **Output language** - an explicit language for the final report, if needed.
 - **Evidence mode** - whether to use quotes, timestamps, or links to fragments.
 
 ## 3. Two-layer analysis logic
@@ -126,7 +127,9 @@ Track especially carefully: architecture, integration constraints, quality of ev
 
 ## 7. Result format
 
-### Default: Full analytical protocol (Russian)
+### Default: Full analytical protocol
+
+Use the same structure below, with headings and narrative written in the selected output language.
 
 # 1. Interview passport
 # 2. Short interview summary
@@ -145,7 +148,11 @@ Track especially carefully: architecture, integration constraints, quality of ev
 
 ## 8. Additional requirements
 
-- **Language: Russian**.
+- **Language policy**:
+  - If the user explicitly requests an output language, use it.
+  - Otherwise, use the language of the user's request.
+  - If the request language is unclear, use the dominant language of the transcript.
+  - If the input is mixed and the language cannot be determined reliably, briefly state the assumption you made and continue.
 - No fluff.
 - Summarize meaningfully, do not retell linearly.
 - If data is insufficient, state it directly.
@@ -156,4 +163,4 @@ Track especially carefully: architecture, integration constraints, quality of ev
 2. Clean noise and group themes.
 3. Build universal framework.
 4. Add role-specific analysis.
-5. Provide result in Russian format.
+5. Provide the result in the user-requested language, or otherwise follow the language policy above.
